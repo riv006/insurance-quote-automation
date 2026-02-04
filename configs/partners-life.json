@@ -1,0 +1,81 @@
+{
+  "carrier": "partners-life",
+  "carrierDisplayName": "Partners Life",
+  "portalUrl": "https://health-quote-explorer.lovable.app/partners",
+  "loginRequired": false,
+  "mappings": {
+    "first_name": {
+      "selector": "#firstName",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "last_name": {
+      "selector": "#lastName",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "email": {
+      "selector": "#email",
+      "elementType": "input",
+      "inputType": "email"
+    },
+    "phone": {
+      "selector": "#phone",
+      "elementType": "input",
+      "inputType": "tel"
+    },
+    "date_of_birth": {
+      "selector": "#dob",
+      "elementType": "input",
+      "inputType": "date"
+    },
+    "gender": {
+      "selector": "button:has-text('Male')",
+      "elementType": "radio",
+      "options": [
+        { "value": "male", "text": "Male", "schemaValue": "male" },
+        { "value": "female", "text": "Female", "schemaValue": "female" }
+      ]
+    },
+    "smoker_status": {
+      "selector": "button:has-text('No')",
+      "elementType": "radio",
+      "options": [
+        { "value": "no", "text": "No", "schemaValue": "non-smoker" },
+        { "value": "yes", "text": "Yes", "schemaValue": "smoker" }
+      ]
+    }
+  },
+  "actions": {
+    "getStarted": {
+      "selector": "button:has-text('Get Started')",
+      "delayAfter": 1000
+    },
+    "submit": {
+      "selector": "button:has-text('Continue'), button:has-text('Get Quote'), button[type='submit']",
+      "delayAfter": 1500
+    },
+    "quoteResult": {
+      "selector": ".quote-result, .premium, [class*='result'], [class*='quote']",
+      "waitFor": ".quote-result, .premium, [class*='result'], [class*='quote']"
+    }
+  },
+  "resultExtraction": {
+    "premiumMonthly": ".premium-monthly, [class*='monthly'], [class*='premium']",
+    "premiumAnnual": ".premium-annual, [class*='annual']",
+    "quoteReference": ".quote-reference, [class*='reference']"
+  },
+  "navigation": {
+    "pages": [
+      {
+        "name": "Your Details",
+        "indicator": "text=Your Details",
+        "fields": ["first_name", "last_name", "email", "phone", "date_of_birth", "gender", "smoker_status"],
+        "submitAction": "submit"
+      }
+    ]
+  },
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "version": "1.0.0"
+}

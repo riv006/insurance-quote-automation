@@ -1,0 +1,98 @@
+{
+  "carrier": "carrier-slug",
+  "carrierDisplayName": "Carrier Display Name",
+  "portalUrl": "https://portal.example.com/quote",
+  "loginRequired": false,
+  "loginCredentials": {
+    "usernameField": "#username",
+    "passwordField": "#password",
+    "submitButton": "button[type='submit']"
+  },
+  "mappings": {
+    "first_name": {
+      "selector": "#firstName",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "last_name": {
+      "selector": "#lastName",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "email": {
+      "selector": "#email",
+      "elementType": "input",
+      "inputType": "email"
+    },
+    "phone": {
+      "selector": "#phone",
+      "elementType": "input",
+      "inputType": "tel"
+    },
+    "date_of_birth": {
+      "selector": "#dob",
+      "elementType": "input",
+      "inputType": "date",
+      "transform": "date-dmy"
+    },
+    "gender": {
+      "selector": "label[for='gender-male']",
+      "elementType": "radio",
+      "options": [
+        { "value": "male", "text": "Male", "schemaValue": "male" },
+        { "value": "female", "text": "Female", "schemaValue": "female" }
+      ]
+    },
+    "smoker_status": {
+      "selector": "label[for='non-smoker']",
+      "elementType": "radio",
+      "options": [
+        { "value": "no", "text": "Non-Smoker", "schemaValue": "non-smoker" },
+        { "value": "yes", "text": "Smoker", "schemaValue": "smoker" }
+      ]
+    },
+    "life_cover_amount": {
+      "selector": "[role='slider']",
+      "elementType": "slider",
+      "min": 100000,
+      "max": 2000000,
+      "step": 10000
+    }
+  },
+  "actions": {
+    "getStarted": {
+      "selector": "button:has-text('Get Started')",
+      "delayAfter": 1000
+    },
+    "submit": {
+      "selector": "button:has-text('Continue'), button:has-text('Get Quote')",
+      "delayAfter": 1500
+    }
+  },
+  "resultExtraction": {
+    "premiumMonthly": {
+      "pattern": "\\$[\\d,]+\\.?\\d*\\s*per month",
+      "fallbackPattern": "monthly premium[\\s\\S]*?(\\$[\\d,]+\\.?\\d*)"
+    },
+    "quoteReference": {
+      "pattern": "[A-Z]{3}-\\d{4}-\\d+"
+    }
+  },
+  "navigation": {
+    "pages": [
+      {
+        "name": "Personal Information",
+        "indicator": "text=Step 1",
+        "fields": ["first_name", "last_name", "date_of_birth", "gender", "smoker_status"],
+        "submitAction": "submit"
+      },
+      {
+        "name": "Coverage Selection",
+        "indicator": "text=Step 2",
+        "fields": ["life_cover_amount"],
+        "submitAction": "submit"
+      }
+    ]
+  },
+  "version": "1.0.0"
+}

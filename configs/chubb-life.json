@@ -1,0 +1,67 @@
+{
+  "carrier": "chubb-life",
+  "carrierDisplayName": "Chubb Life",
+  "portalUrl": "https://health-quote-explorer.lovable.app/chubb",
+  "loginRequired": false,
+  "mappings": {
+    "first_name": {
+      "selector": "#firstName",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "last_name": {
+      "selector": "#lastName",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "date_of_birth": {
+      "selector": "#dob",
+      "elementType": "input",
+      "inputType": "date"
+    },
+    "gender": {
+      "selector": "#gender-male",
+      "elementType": "radio",
+      "options": [
+        { "value": "male", "text": "Male", "schemaValue": "male" },
+        { "value": "female", "text": "Female", "schemaValue": "female" }
+      ]
+    },
+    "smoker_status": {
+      "selector": "#non-smoker",
+      "elementType": "radio",
+      "options": [
+        { "value": "non-smoker", "text": "Non-Smoker", "schemaValue": "non-smoker" },
+        { "value": "smoker", "text": "Smoker", "schemaValue": "smoker" }
+      ]
+    }
+  },
+  "actions": {
+    "submit": {
+      "selector": "button[type='submit']:has-text('Continue'), button[type='submit']:has-text('Get Quote'), button[type='submit']:has-text('Calculate')",
+      "delayAfter": 1500
+    },
+    "quoteResult": {
+      "selector": ".quote-result, .premium, [class*='result'], [class*='premium']",
+      "waitFor": ".quote-result, .premium, [class*='result'], [class*='premium']"
+    }
+  },
+  "resultExtraction": {
+    "premiumMonthly": ".premium-monthly, [class*='monthly'], [class*='premium'] span:first-child",
+    "premiumAnnual": ".premium-annual, [class*='annual']",
+    "quoteReference": ".quote-reference, [class*='reference']"
+  },
+  "navigation": {
+    "pages": [
+      {
+        "name": "Personal Information",
+        "indicator": "text=Step 1 of 4",
+        "fields": ["first_name", "last_name", "date_of_birth", "gender", "smoker_status"],
+        "submitAction": "submit"
+      }
+    ]
+  },
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "version": "1.0.0"
+}

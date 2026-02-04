@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Screenshots (generated during runs)
+screenshots/
+
+# Temporary files
+.tmp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.*
+.env.local
+
+# Credentials
+credentials.json
+token.json
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Package manager locks (optional - uncomment if you want to ignore)
+# package-lock.json

@@ -1,0 +1,179 @@
+{
+  "carrier": "sample-carrier",
+  "carrierDisplayName": "Sample Insurance Co",
+  "portalUrl": "https://example.com/quote",
+  "loginRequired": false,
+  "mappings": {
+    "title": {
+      "selector": "#title",
+      "selectorFallbacks": ["select[name='title']"],
+      "elementType": "select",
+      "options": [
+        { "value": "mr", "text": "Mr", "schemaValue": "Mr" },
+        { "value": "mrs", "text": "Mrs", "schemaValue": "Mrs" },
+        { "value": "ms", "text": "Ms", "schemaValue": "Ms" },
+        { "value": "dr", "text": "Dr", "schemaValue": "Dr" }
+      ]
+    },
+    "first_name": {
+      "selector": "#firstName",
+      "selectorFallbacks": ["input[name='firstName']", "input[placeholder*='First']"],
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "last_name": {
+      "selector": "#lastName",
+      "selectorFallbacks": ["input[name='lastName']", "input[placeholder*='Last']"],
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "date_of_birth": {
+      "selector": "#dob",
+      "selectorFallbacks": ["input[name='dateOfBirth']"],
+      "elementType": "input",
+      "inputType": "text",
+      "transform": "date-dmy"
+    },
+    "gender": {
+      "selector": "input[name='gender']",
+      "elementType": "radio",
+      "options": [
+        { "value": "M", "text": "Male", "schemaValue": "male" },
+        { "value": "F", "text": "Female", "schemaValue": "female" }
+      ]
+    },
+    "smoker_status": {
+      "selector": "#smoker",
+      "elementType": "select",
+      "options": [
+        { "value": "N", "text": "Non-Smoker", "schemaValue": "non-smoker" },
+        { "value": "Y", "text": "Smoker", "schemaValue": "smoker" }
+      ]
+    },
+    "email": {
+      "selector": "#email",
+      "selectorFallbacks": ["input[type='email']"],
+      "elementType": "input",
+      "inputType": "email"
+    },
+    "phone": {
+      "selector": "#phone",
+      "selectorFallbacks": ["input[type='tel']"],
+      "elementType": "input",
+      "inputType": "tel",
+      "transform": "phone"
+    },
+    "street_address": {
+      "selector": "#address",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "city": {
+      "selector": "#city",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "state": {
+      "selector": "#state",
+      "elementType": "select",
+      "options": [
+        { "value": "NSW", "text": "New South Wales" },
+        { "value": "VIC", "text": "Victoria" },
+        { "value": "QLD", "text": "Queensland" },
+        { "value": "WA", "text": "Western Australia" },
+        { "value": "SA", "text": "South Australia" },
+        { "value": "TAS", "text": "Tasmania" },
+        { "value": "ACT", "text": "Australian Capital Territory" },
+        { "value": "NT", "text": "Northern Territory" }
+      ]
+    },
+    "postcode": {
+      "selector": "#postcode",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "occupation": {
+      "selector": "#occupation",
+      "elementType": "input",
+      "inputType": "text"
+    },
+    "income": {
+      "selector": "#income",
+      "elementType": "input",
+      "inputType": "text",
+      "transform": "currency"
+    },
+    "sum_insured": {
+      "selector": "#sumInsured",
+      "elementType": "input",
+      "inputType": "text",
+      "transform": "currency"
+    },
+    "product_type": {
+      "selector": "#productType",
+      "elementType": "select",
+      "options": [
+        { "value": "life", "text": "Life Insurance", "schemaValue": "life" },
+        { "value": "tpd", "text": "TPD Insurance", "schemaValue": "tpd" },
+        { "value": "ip", "text": "Income Protection", "schemaValue": "income_protection" },
+        { "value": "trauma", "text": "Trauma Cover", "schemaValue": "trauma" }
+      ]
+    },
+    "premium_structure": {
+      "selector": "#premiumStructure",
+      "elementType": "select",
+      "options": [
+        { "value": "stepped", "text": "Stepped", "schemaValue": "stepped" },
+        { "value": "level", "text": "Level", "schemaValue": "level" }
+      ]
+    }
+  },
+  "actions": {
+    "submit": {
+      "selector": "button[type='submit']",
+      "selectorFallbacks": ["#submitBtn", ".submit-button"],
+      "delayAfter": 2000
+    },
+    "quoteResult": {
+      "selector": ".quote-result",
+      "selectorFallbacks": ["#quoteResult", "[data-testid='quote-result']"],
+      "waitFor": ".quote-result"
+    },
+    "calculateQuote": {
+      "selector": "#calculateBtn",
+      "selectorFallbacks": ["button.calculate"],
+      "delayAfter": 1000
+    }
+  },
+  "resultExtraction": {
+    "premiumMonthly": ".premium-monthly",
+    "premiumAnnual": ".premium-annual",
+    "quoteReference": ".quote-reference",
+    "productName": ".product-name",
+    "sumInsured": ".sum-insured"
+  },
+  "navigation": {
+    "pages": [
+      {
+        "name": "Personal Details",
+        "indicator": "#personal-details-section",
+        "fields": ["title", "first_name", "last_name", "date_of_birth", "gender", "smoker_status"],
+        "submitAction": "nextPage"
+      },
+      {
+        "name": "Contact Details",
+        "indicator": "#contact-details-section",
+        "fields": ["email", "phone", "street_address", "city", "state", "postcode"],
+        "submitAction": "nextPage"
+      },
+      {
+        "name": "Coverage",
+        "indicator": "#coverage-section",
+        "fields": ["occupation", "income", "product_type", "sum_insured", "premium_structure"]
+      }
+    ]
+  },
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+  "version": "1.0.0"
+}
