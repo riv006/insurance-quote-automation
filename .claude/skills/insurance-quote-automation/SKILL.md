@@ -7,13 +7,17 @@ A methodology for learning, automating, and self-correcting browser-based insura
 ```
 .claude/skills/insurance-quote-automation/
 ├── SKILL.md                              # This file - skill definition
+├── command.json                          # Slash command definition
 ├── scripts/
+│   ├── run-quote.ts                      # Generic CLI runner (main entry point)
 │   ├── run-partners-chubb-400k.ts        # Partners vs Chubb comparison
 │   ├── run-asteron-aia-quote.ts          # AIA vs Asteron comparison
 │   └── explore-portal.ts                 # Portal reconnaissance script
 ├── examples/
 │   ├── chubb-life.json                   # Chubb Life carrier config
-│   └── partners-life.json                # Partners Life carrier config
+│   ├── partners-life.json                # Partners Life carrier config
+│   ├── sample-request.json               # Example quote request
+│   └── invocation-examples.md            # Usage examples
 └── templates/
     ├── CHEATSHEET.md                     # Quick reference guide
     ├── carrier-config.template.json      # Carrier config template
@@ -26,6 +30,67 @@ A methodology for learning, automating, and self-correcting browser-based insura
 - Building browser automation for React/modern UI components
 - Creating self-correcting automation with visual feedback
 - Comparing quotes across multiple carriers
+
+---
+
+## Invocation
+
+### Triggers
+This skill should be invoked when user requests:
+- "Get insurance quotes for..."
+- "Compare quotes from..."
+- "Run quote automation for..."
+- "Add a new carrier..."
+- "Quote for $X life cover..."
+
+### Slash Command
+```
+/quote <carriers> <life-cover> [critical-illness]
+```
+
+Examples:
+- `/quote chubb,partners 400000 150000`
+- `/quote chubb 250000`
+
+### CLI Usage
+```bash
+# Compare two carriers
+npx tsx .claude/skills/insurance-quote-automation/scripts/run-quote.ts \
+  --carriers chubb,partners \
+  --life-cover 400000 \
+  --critical-illness 150000
+
+# Single carrier
+npx tsx .claude/skills/insurance-quote-automation/scripts/run-quote.ts \
+  --carriers chubb \
+  --life-cover 250000
+
+# Show help
+npx tsx .claude/skills/insurance-quote-automation/scripts/run-quote.ts --help
+```
+
+### Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `carriers` | string[] | Yes | Carrier names: `chubb`, `partners`, `aia`, `asteron` |
+| `lifeCover` | number | Yes | Life cover amount in dollars |
+| `criticalIllness` | number | No | Critical illness/trauma cover amount |
+| `firstName` | string | No | Client first name (default: John) |
+| `lastName` | string | No | Client last name (default: Smith) |
+| `dateOfBirth` | string | No | DOB in YYYY-MM-DD format (default: 1985-06-15) |
+| `gender` | string | No | `male` or `female` (default: male) |
+| `smokerStatus` | string | No | `smoker` or `non-smoker` (default: non-smoker) |
+
+### Sub-Agent Instructions
+When invoked, the agent should:
+1. Check `scripts/run-quote.ts` for CLI invocation
+2. If carrier not supported, check `scripts/` for carrier-specific scripts
+3. If no script exists, use `templates/quote-script.template.ts` to create one
+4. Capture screenshots at each step for debugging
+5. Extract and return quote results in comparison table format
+
+---
 
 ## Overview
 

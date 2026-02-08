@@ -1,0 +1,23 @@
+{
+  "carriers": ["chubb", "partners"],
+  "client": {
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@example.com",
+    "phone": "0412345678",
+    "dateOfBirth": "1985-06-15",
+    "gender": "male",
+    "smokerStatus": "non-smoker"
+  },
+  "coverage": {
+    "lifeCover": 400000,
+    "criticalIllness": 150000,
+    "incomeCover": 0,
+    "tpd": 0
+  },
+  "existingCover": {
+    "hasExisting": false,
+    "type": null,
+    "amount": null
+  }
+}

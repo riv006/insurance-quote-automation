@@ -1,0 +1,36 @@
+{
+  "name": "quote",
+  "description": "Run insurance quote comparison across carriers",
+  "usage": "/quote <carriers> <life-cover> [critical-illness]",
+  "parameters": {
+    "carriers": {
+      "type": "string",
+      "description": "Comma-separated carrier names: chubb, partners, aia, asteron",
+      "required": true
+    },
+    "lifeCover": {
+      "type": "number",
+      "description": "Life cover amount in dollars",
+      "required": true
+    },
+    "criticalIllness": {
+      "type": "number",
+      "description": "Critical illness/trauma cover amount in dollars",
+      "required": false,
+      "default": 0
+    }
+  },
+  "examples": [
+    "/quote chubb,partners 400000 150000",
+    "/quote chubb 250000",
+    "/quote partners,chubb,aia 500000 200000"
+  ],
+  "script": "scripts/run-quote.ts",
+  "triggers": [
+    "get insurance quotes",
+    "compare quotes",
+    "run quote automation",
+    "insurance quote for",
+    "quote comparison"
+  ]
+}
